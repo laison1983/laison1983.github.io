@@ -1,0 +1,106 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow:hidden;background:#e4f5f9;color:#1f1f1f;font-family:"Noto Serif TC",serif;font-weight:500}
+a{color:inherit;text-decoration:none}
+a:focus-visible,path:focus-visible{outline:2px solid #c4143c}
+
+/* 版面：依視窗比例自動延展，填滿整個畫面 */
+#stage{position:absolute;left:0;top:0;width:var(--w,1540px);height:var(--h,868px);transform-origin:0 0;transform:scale(var(--s,1))}
+aside{position:absolute;inset:0 auto 0 0;width:321px;background:#e4f5f9}
+main{position:absolute;left:321px;top:0;right:0;bottom:47px;overflow:hidden;background:#faf6ee}
+footer{position:absolute;left:321px;right:0;bottom:0;height:47px;background:#efc0cb;font:17px Arial,sans-serif}
+.fill{position:absolute;inset:-30px;background:center/cover;filter:blur(18px)}
+.canvas{position:absolute;left:50%;top:50%;width:1219px;height:821px;transform:translate(-50%,-50%) scale(var(--k,1))}
+
+/* 側邊選單 */
+.logo{position:absolute;left:42px;top:90px;width:240px}
+.logo img{width:100%}
+.watermark{position:absolute;left:30px;top:345px;width:300px;opacity:.95}
+nav{position:absolute;top:400px;width:100%;font:19px "LXGW WenKai TC",cursive}
+nav a{display:grid;grid-template-columns:150px 50px 1fr;align-items:center;height:40px;margin-bottom:16px;text-align:center;transition:background .2s}
+nav a:hover{background:#c9e8f0}
+nav svg{width:40px;height:16px;justify-self:center}
+.return{display:none;position:absolute;left:66px;top:498px;width:190px;height:66px;border-radius:22px;background:#ee956c;font:22px/66px Arial,sans-serif;text-align:center}
+.detail nav{display:none}
+.detail .return{display:block}
+.return:hover,.more:hover{filter:brightness(1.07)}
+.slogan{position:absolute;left:28px;bottom:26px;width:266px}
+
+/* 頁尾 */
+footer>a{position:absolute;left:18px;top:13px;display:flex;gap:9px;align-items:center}
+footer>a+a{left:189px}
+footer>a img{width:20px}
+.social{position:absolute;right:26px;top:9px;display:flex;gap:24px}
+.social img{display:block;width:32px;height:32px;border-radius:7px}
+
+/* 分頁淡入淡出 */
+.page{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.page.active{opacity:1;visibility:visible}
+.bg{width:100%;height:100%;object-fit:cover}
+.contain{object-fit:contain}
+.scroll{overflow-y:auto;scrollbar-width:none}
+.scroll img{display:block;width:100%;max-width:1219px;margin:0 auto}
+.abs{position:absolute}
+
+/* 旅程 */
+.zh,.jp{font-size:21px;line-height:29px;white-space:nowrap}
+.jp{color:#b3122f;font-size:19px}
+.brand{font-size:22px;font-weight:700;color:#1b2745;white-space:nowrap}
+.brand.sub{font-size:19px;color:#c4143c}
+
+/* 故事 */
+#story h2{position:absolute;left:54px;top:192px;color:#c4143c;font-size:25px}
+.story{position:absolute;left:54px;top:246px;font-size:16px;line-height:23px}
+.story p{margin-bottom:23px}
+
+/* 作品：地圖與介紹卡 */
+#works svg,.light{position:absolute;left:0;top:0}
+#works svg{width:1219px;height:821px}
+.light{width:700px;height:821px}
+#works path{fill:transparent;cursor:pointer}
+/* 地區浮起、波紋擴散、光束 */
+.light{width:1219px;height:821px;opacity:0;transition:opacity .35s,transform .5s cubic-bezier(.3,1.6,.5,1),filter .5s}
+.light.on{opacity:1;transform:translateY(-8px);filter:drop-shadow(0 10px 6px rgba(30,50,20,.45))}
+.ring{fill:none;stroke:#c4143c;stroke-width:2;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center}
+.ring.on{animation:ripple 1.1s ease-out 2}
+@keyframes ripple{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(2)}}
+.beam{fill:rgba(232,230,150,.38);pointer-events:none;opacity:0;clip-path:inset(0 100% 0 0);transition:opacity .3s,clip-path .5s ease-out}
+.beam.on{opacity:1;clip-path:inset(0)}
+
+/* 介紹卡：掛軸由上往下展開 */
+.panel{position:absolute;left:703px;top:112px;width:478px;height:641px;visibility:hidden;transition:visibility 0s .3s}
+.panel::before,.panel::after{content:"";position:absolute;left:-12px;right:-12px;top:-7px;height:13px;border-radius:7px;background:#1b2745;box-shadow:0 4px 8px rgba(0,0,0,.25);opacity:0;z-index:1;transition:top .7s cubic-bezier(.65,0,.25,1),opacity .2s}
+.sheet{position:absolute;inset:0;overflow:hidden;background:rgba(249,247,214,.93);clip-path:inset(0 0 100% 0);transition:clip-path .3s}
+.sheet>img{display:block;width:100%;height:269px;object-fit:cover;transform:scale(1.18);transition:transform 1.6s ease-out}
+.text{padding:14px 18px;font-size:13.5px;line-height:19px}
+.text p{text-indent:2em;margin-bottom:14px}
+.text p,.more{opacity:0;translate:0 14px;transition:opacity .4s,translate .4s}
+.more{position:absolute;left:144px;bottom:34px;width:190px;height:40px;border-radius:20px;background:#ee956c;font:18px/40px Arial,sans-serif;text-align:center}
+.seal{position:absolute;right:20px;bottom:26px;width:54px;height:54px;padding:5px;border:3px double #fff;border-radius:6px;background:#b3122f;color:#fff;font-size:18px;line-height:19px;text-align:center;opacity:0;transform:scale(2.2) rotate(8deg);transition:opacity .2s,transform .3s}
+
+.panel.on{visibility:visible;transition:none}
+.panel.on::before,.panel.on::after{opacity:1}
+.panel.on::after{top:635px}
+.on .sheet{clip-path:inset(0);transition:clip-path .7s cubic-bezier(.65,0,.25,1)}
+.on .sheet>img{transform:scale(1)}
+.on .text p,.on .more{opacity:1;translate:0}
+.on .text p:nth-child(1){transition-delay:.4s}
+.on .text p:nth-child(2){transition-delay:.55s}
+.on .text p:nth-child(3){transition-delay:.7s}
+.on .more{transition-delay:.85s}
+.on .seal{opacity:.92;transform:rotate(-6deg);transition-delay:1s}
+
+/* 行程頁進場 */
+.scroll.active img{animation:rise .7s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+
+/* 計劃 */
+.plan{position:absolute;left:308px;top:149px;width:602px;height:272px;padding:12px 16px;background:rgba(225,222,215,.68);font:18.5px/27px "LXGW WenKai TC",cursive}
+.plan a{position:absolute;left:214px;bottom:12px;padding:3px 12px;border-radius:18px;background:#fff8d6;color:#b3122f;font-size:23px}
+.plan a:hover{background:#fff}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* 浮水印上的選單色帶、地圖頁圖層 */
+nav a{position:relative;background:rgba(201,232,240,.5)}
+.land{position:absolute;left:0;top:0;width:1219px;height:821px}
+.maplogo{position:absolute;left:833px;top:625px;width:312px}
