@@ -148,7 +148,7 @@ body{overflow:auto;overflow-x:hidden}
 aside{position:sticky;top:0;z-index:20;inset:auto;width:auto;display:grid;grid-template-columns:auto 1fr;align-items:center;padding:8px 12px 0;box-shadow:0 2px 10px rgba(27,39,69,.12)}
 aside{position:sticky;top:0}
 .logo{position:static;width:84px}
-.logo img{display:block；margin: 0 auto}
+.logo img{display:block}
 .watermark,.slogan{display:none}
 .tagline{position:static;width:auto;justify-self:end}
 .tagline span{font-size:11px;gap:6px}
@@ -214,3 +214,51 @@ footer{position:static;height:auto;display:flex;flex-wrap:wrap;justify-content:c
 footer>a,footer>a+a,.social{position:static}
 .social{width:100%;justify-content:center}
 }
+
+/* 開場動畫 */
+#opening{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#fff 0,#faf6ee 55%,#efe7d6);transition:opacity .7s,visibility .7s}
+#opening.done{opacity:0;visibility:hidden}
+#opening svg{width:min(88vw,120vh);height:auto;overflow:visible}
+.pen path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;opacity:0}
+.all{opacity:0}
+.splash circle{fill:#e50014;opacity:0;transform-box:fill-box;transform-origin:center}
+.splash .ripple{fill:none;stroke:#e50014;stroke-width:5}
+#opening p{font:700 clamp(16px,2.6vw,34px) "Noto Serif TC",serif;letter-spacing:.45em;text-indent:.45em;color:#1b2745;opacity:0;white-space:nowrap}
+#opening button{position:absolute;right:24px;bottom:22px;padding:8px 22px;border:1px solid #1b2745;border-radius:20px;background:none;color:#1b2745;font:500 14px "Noto Serif TC",serif;cursor:pointer}
+.play .pen path{animation:write var(--t) var(--d) cubic-bezier(.45,.05,.35,1) both}
+.play .all{animation:fade .3s 5.6s both}
+.play .dot{animation:pop .55s 5.6s cubic-bezier(.2,2,.4,1) both}
+.play .ripple{animation:wave .9s 5.75s ease-out both}
+.play .splash circle:nth-child(n+3){animation:spray .9s 5.7s cubic-bezier(.1,.8,.2,1) both}
+.play p{animation:up .8s 6.1s both}
+@keyframes write{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes fade{to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(2.6)}30%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes wave{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.8)}}
+@keyframes spray{0%{opacity:1;transform:none}70%{opacity:.9}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@keyframes up{from{opacity:0;translate:0 16px}to{opacity:1}}
+
+/* 作品頁提示 */
+.hint{position:absolute;left:70px;top:120px;display:flex;align-items:center;gap:12px;padding:10px 24px 10px 18px;border-radius:30px;background:rgba(27,39,69,.92);color:#fff;font-size:20px;letter-spacing:.2em;pointer-events:none;animation:float 2.4s ease-in-out infinite}
+.hint i{width:12px;height:12px;border-radius:50%;background:#ff4a5c;animation:ping 1.6s infinite}
+@keyframes float{50%{translate:0 -7px}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,74,92,.7)}100%{box-shadow:0 0 0 12px rgba(255,74,92,0)}}
+
+@media (max-width:820px){
+aside{display:flex;flex-direction:column;align-items:center}
+.logo{width:100px;margin:0 auto}
+.tagline{align-self:center;width:100%;margin-top:8px;text-align:center}
+nav{align-self:stretch}
+.hint{display:none}
+.chips p{font-weight:700;color:#b3122f;letter-spacing:.15em}
+}
+@media (prefers-reduced-motion:reduce){
+#opening .pen path,#opening .all,#opening .dot,#opening p{animation:none;opacity:1;stroke-dashoffset:0}
+}
+
+.pen path{stroke-linejoin:miter;shape-rendering:geometricPrecision}
+.real{opacity:0}
+.play .real{animation:fade .5s 5.45s linear both}
+.play .pen{animation:out .01s 5.95s both}
+@keyframes out{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){#opening .real{animation:none;opacity:1}}

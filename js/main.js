@@ -70,3 +70,23 @@ document.querySelectorAll('.panel').forEach(p => {
 // 手機版：地區按鈕與關閉鈕
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => light(b.dataset.go)));
 document.querySelectorAll('.close').forEach(b => b.addEventListener('click', () => light(null)));
+
+// 開場動畫：首次進入或點 logo 時播放，結束後進入旅程頁
+const opening = document.getElementById('opening');
+let introTimer;
+function finishIntro() {
+  clearTimeout(introTimer);
+  opening.classList.add('done');
+  if (location.hash !== '#journey') location.hash = 'journey';
+}
+function playIntro() {
+  clearTimeout(introTimer);
+  opening.classList.remove('done', 'play');
+  void opening.getBoundingClientRect(); // 重新啟動動畫
+  opening.classList.add('play');
+  const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  introTimer = setTimeout(finishIntro, quick ? 1500 : 7800);
+}
+opening.querySelector('button').addEventListener('click', finishIntro);
+addEventListener('hashchange', () => { if (location.hash === '#intro') playIntro(); });
+playIntro();
