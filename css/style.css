@@ -497,3 +497,13 @@ main:has(#journey.active) .mapmark{display:none}
 
 .ride .top{display:none}
 .ride .full{display:block;height:auto}
+
+#journey .art{display:none}
+#journey,#journey .fill{background:#faf5e6!important}
+#journey .canvas>.bg{display:block}
+#journey .canvas{transform:translate(-50%,-50%) scale(var(--j,1)) translateY(-16px)}
+#journey img.abs{top:620px!important}
+@media (max-width:900px), (max-width:1100px) and (orientation:portrait){
+#journey .canvas{transform:none}
+#journey .canvas>.bg{display:none}
+}

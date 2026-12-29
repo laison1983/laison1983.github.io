@@ -13,6 +13,8 @@ const fit = () => {
   set('--w', w + 'px');
   set('--h', h + 'px');
   set('--k', Math.min((w - 321) / 1219, (h - 47) / 821));
+  const mw = w - 321, mh = h - 47; // 旅程頁鋪滿畫面，同時保留全部文字
+  set('--j', Math.min(Math.max(mw / 1219, mh / 821), mh / 700, mw / 1170));
 };
 addEventListener('resize', fit);
 fit();
