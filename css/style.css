@@ -142,7 +142,7 @@ nav a{position:relative;background:rgba(201,232,240,.5)}
 .close,.chips{display:none}
 
 /* ───── 手機版（寬度 820px 以下） ───── */
-@media (max-width:820px){
+@media (max-width:900px), (max-width:1100px) and (orientation:portrait){
 body{overflow:auto;overflow-x:hidden}
 #stage{position:static;width:auto;height:auto;min-height:100vh;transform:none;display:flex;flex-direction:column}
 aside{position:sticky;top:0;z-index:20;inset:auto;width:auto;display:grid;grid-template-columns:auto 1fr;align-items:center;padding:8px 12px 0;box-shadow:0 2px 10px rgba(27,39,69,.12)}
@@ -244,7 +244,7 @@ footer>a,footer>a+a,.social{position:static}
 @keyframes float{50%{translate:0 -7px}}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,74,92,.7)}100%{box-shadow:0 0 0 12px rgba(255,74,92,0)}}
 
-@media (max-width:820px){
+@media (max-width:900px), (max-width:1100px) and (orientation:portrait){
 aside{display:flex;flex-direction:column;align-items:center}
 .logo{width:100px;margin:0 auto}
 .tagline{align-self:center;width:100%;margin-top:8px;text-align:center}
@@ -262,3 +262,188 @@ nav{align-self:stretch}
 .play .pen{animation:out .01s 5.95s both}
 @keyframes out{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){#opening .real{animation:none;opacity:1}}
+
+.menu,.guide-list,.brandline{display:none}
+.zh,.jp,.story p,.text p,.plan p,.guide-list li{line-break:strict;text-wrap:pretty}
+.nw{white-space:nowrap}
+@media (max-width:900px), (max-width:1100px) and (orientation:portrait){
+body{background:#faf6ee}
+aside{display:block;position:sticky;top:0;height:70px;padding:0;overflow:visible;box-shadow:0 3px 5px rgba(0,0,0,.2)}
+.logo{position:absolute;left:50%;top:40px;width:100px;margin:0;transform:translateX(-50%)}
+.menu{display:block;position:absolute;right:12px;top:12px;width:46px;height:44px;padding:11px 8px;border:0;background:none;cursor:pointer}
+.menu i{display:block;height:3px;margin-bottom:6px;background:#111;transition:transform .3s,opacity .3s}
+.open .menu i:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.open .menu i:nth-child(2){opacity:0}
+.open .menu i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+nav,.detail nav{display:block;position:absolute;top:100%;right:0;width:min(220px,70vw);margin:0;padding:6px 0;background:#e4f5f9;border-radius:0 0 0 18px;box-shadow:0 12px 24px rgba(27,39,69,.22);visibility:hidden;opacity:0;transform:translateY(-10px);transition:.25s}
+.open nav{visibility:visible;opacity:1;transform:none}
+nav a{display:block;height:52px;line-height:52px;margin:0;border-bottom:1px solid rgba(27,39,69,.1);font-size:19px;letter-spacing:.3em}
+.detail .return{position:absolute;left:14px;top:17px;width:88px;height:36px;line-height:36px;margin:0;font-size:16px;border-radius:18px}
+main{padding-top:34px;background:#faf6ee}
+.page{z-index:1}
+
+footer{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px 20px;background:#f4c6cd;box-shadow:0 -3px 5px rgba(0,0,0,.18);font-size:18px}
+footer>a,footer>a+a{order:1;max-width:100%;font-size:clamp(14px,4.6vw,19px)}
+.brandline{display:block;order:2;text-align:center}
+.social{order:3;width:auto;gap:30px;margin-top:4px}
+.social img{width:40px;height:40px}
+.brandline .tagline{position:static;width:auto;margin:4px 0 0}
+.brandline .tagline span{font-size:12px}
+.brandline .tagline span::before,.brandline .tagline span::after{display:block;width:30px}
+.brandline .tagline strong{font-size:22px;margin-top:7px}
+.brandline .tagline i{display:block;margin-top:7px}
+.brandline .slogan{display:block;position:static;width:270px;height:46px;object-fit:cover;object-position:50% 49%}
+
+/* 文字換行與縮排 */
+.story{font-size:15px;line-height:1.85}
+.story p{margin-bottom:16px}
+.text p{text-indent:2em;text-align:justify}
+.plan{text-align:justify}
+#journey .zh,#journey .jp{text-wrap:balance}
+
+/* 指引：六大項直式卡片 */
+#guide .canvas>.bg{display:none}
+.guide-list{display:block;max-width:600px;margin:0 auto;padding:24px 16px 32px}
+.guide-list header{text-align:center;margin-bottom:18px}
+.guide-list h2{color:#b3122f;font-size:clamp(22px,6.4vw,32px);letter-spacing:.06em;white-space:nowrap}
+.guide-list header p{margin-top:6px;font-size:13px;line-height:1.8;color:#1b2745}
+.guide-list article{margin-bottom:18px;padding:14px;background:#fffdf8;border:1px solid #e3c9a0;border-radius:14px;box-shadow:0 3px 10px rgba(27,39,69,.08)}
+.guide-list h3{display:flex;align-items:center;gap:10px;font-size:18px;color:#1b2745}
+.guide-list h3 em{flex:none;width:34px;height:34px;line-height:34px;text-align:center;font-style:normal;color:#fff;background:#b3122f;border-radius:8px}
+.guide-list h3 small{display:block;font-size:12px;font-weight:500;opacity:.75}
+.guide-list img{display:block;width:100%;max-width:420px;margin:10px auto}
+.guide-list ul{list-style:none}
+.guide-list li{position:relative;padding-left:15px;margin-top:9px;font-size:15px;line-height:1.75}
+.guide-list li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:#b3122f}
+.guide-list li b{color:#8f0f2a}
+.guide-list .bye{padding:14px;border-radius:12px;background:#1b2745;color:#fff;text-align:center;font-size:14px;line-height:2}
+}
+/* 平板 */
+@media (min-width:601px) and (max-width:900px), (min-width:601px) and (max-width:1100px) and (orientation:portrait){
+aside{height:140px}
+.logo{top:97px;width:140px}
+.menu{right:66px;top:42px;width:82px;height:60px;padding:8px}
+.menu i{height:3px;margin-bottom:18px}
+.open .menu i:nth-child(1){transform:translateY(21px) rotate(45deg)}
+.open .menu i:nth-child(3){transform:translateY(-21px) rotate(-45deg)}
+.detail .return{left:40px;top:50px;width:120px;height:44px;line-height:44px}
+nav,.detail nav{width:260px}
+main{padding-top:54px}
+footer{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;align-items:center;justify-items:center;gap:8px 16px;padding:14px 16px}
+.brandline{grid-area:1/1/3/2}
+.social{grid-area:1/2/3/3;display:grid;grid-template-columns:40px 40px;gap:10px;margin:0}
+.social a:nth-child(4){order:-1}
+.social a:nth-child(1){order:-2}
+footer>a,footer>a+a{grid-column:3;justify-self:start;font-size:clamp(13px,2.2vw,20px)}
+.brandline .slogan{width:220px}
+.story,#story h2{max-width:640px;margin:0 auto}
+.story,.plan,#journey .canvas{font-size:17px}
+}
+
+.mapmark{display:none}
+@media (max-width:900px), (max-width:1100px) and (orientation:portrait){#journey .zh:nth-of-type(11){margin-top:8px}
+#journey .zh:nth-of-type(13){margin-top:28px}}
+@media (max-width:900px), (max-width:1100px) and (orientation:portrait){.mapmark{display:block;position:absolute;left:8%;top:60px;width:84%;max-width:620px;pointer-events:none}
+main{min-height:calc(100vh - 290px)}}
+
+.art{display:none}
+.sig{position:absolute;left:6px;bottom:88px;width:310px;height:76px}
+.sig .slogan{position:absolute;left:0;bottom:8px;width:310px;height:auto;object-fit:fill}
+.sig .tagline{position:absolute;left:4px;bottom:2px;width:222px;margin:0;text-shadow:0 0 6px #e4f5f9,0 0 3px #e4f5f9}
+.sig .tagline i{margin-top:7px}
+#works .close{display:block;position:absolute;right:8px;top:8px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(27,39,69,.8);color:#fff;font-size:20px;cursor:pointer}
+.budget{max-width:1219px;margin:0 auto;padding:28px 5% 36px;background:#f7f5ef;color:#14213d;font-family:"Noto Sans TC",sans-serif;font-size:17px;line-height:1.7}
+.budget h2{font-size:1.5em}
+.budget h3{margin:18px 0 8px;font-size:1.15em}
+.budget table{width:100%;border-collapse:collapse;background:#fff}
+.budget th,.budget td{padding:8px 6px;text-align:left;border-bottom:1px solid #ddd8cc}
+.budget th{white-space:nowrap}
+.budget td:nth-child(n+3){text-align:right;white-space:nowrap}
+.budget .sum{background:#fbeecb;font-weight:700;color:#8f1020}
+.budget ul{list-style:none}
+.budget li{margin-bottom:8px}
+.budget li b{display:block;color:#8f1020}
+.budget p{margin-top:16px;font-size:.8em;opacity:.75}
+@media (max-width:900px), (max-width:1100px) and (orientation:portrait){
+#journey .bg{display:none}
+#journey .art{display:block;order:-2;width:100%;height:auto}
+.brandline .sig{position:relative;left:auto;bottom:auto}
+.brandline .sig .slogan{display:block;width:310px;height:auto}
+.brandline .sig .tagline{position:absolute;bottom:2px;left:4px;width:222px;margin:0;text-shadow:0 0 6px #f4c6cd,0 0 3px #f4c6cd}
+.budget{font-size:14px;padding:18px 10px}
+.budget th{white-space:normal}
+}
+@media (min-width:601px) and (max-width:900px), (min-width:601px) and (max-width:1100px) and (orientation:portrait){
+.brandline .sig{width:260px;height:70px}
+.brandline .sig .slogan{width:260px}
+.brandline .sig .tagline{width:186px}
+}
+
+#works path:focus,#works path:focus-visible{outline:none}
+body.kbd #works path:focus{stroke:#c4143c;stroke-width:2}
+
+#journey .canvas>.bg{display:none}
+#journey,#journey .fill{background:#ffffff!important;filter:none}
+#journey .art{display:block;position:absolute;left:512px;top:83px;width:707px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}
+
+.mark{display:none}
+.story p{text-indent:2em}
+.scroll.active img{animation:none}
+.scroll.active .trip,.scroll.active .ride{animation:rise .7s ease-out}
+.trip,.ride{max-width:1219px;margin:0 auto;background:#f9f6ee;color:#14213d;font-family:"Noto Sans TC",sans-serif;line-height:1.6;padding-bottom:24px}
+.scroll .trip img,.scroll .ride img{width:100%;margin:0}
+.trip{text-align:center}
+.trip h2{padding-top:24px;font:700 68px/1.15 "Noto Serif TC",serif;color:#16325c}
+.trip h2 span{display:block;font-size:42px;color:#16325c}
+.trip h2 i{font-style:normal;color:#b39560}
+.trip .sub{margin:8px 12px;font-size:19px}
+.trip .season{margin:0 12px 16px;font-size:16px}
+.trip .season b{background:#b39560;color:#fff;padding:2px 8px;margin-right:8px;border-radius:4px}
+.trip ol,.trip ul{list-style:none;text-align:left;margin:16px 4%}
+.trip ol li{display:flex;gap:14px;align-items:center;margin-bottom:14px;padding:12px;background:#fff;border:1px solid #d8c29a;border-radius:12px}
+.trip em{align-self:flex-start;font-style:normal;font-weight:700;font-size:20px;background:#16325c;color:#fff;padding:4px 9px}
+.trip ol div{flex:1}
+.trip h3{font-size:22px}
+.trip ol p{font-size:17px}
+.scroll .trip ol img{width:210px;border-radius:8px}
+.trip h4{margin:0 4%;text-align:left;font-size:22px;border-bottom:2px solid #d8c29a}
+.trip .end{font-size:13px;opacity:.7}
+.ride header{padding:22px 4%;background:#16294a;color:#fff}
+.ride h2{font:700 48px "Noto Serif TC",serif;color:#f1dca7}
+.ride header span{display:inline-block;margin:8px 8px 0 0;padding:2px 10px;border:1px solid #d8b56a;border-radius:6px;font-size:14px}
+.stats{display:flex;flex-wrap:wrap;margin:16px 3%;background:#eef4fb;border:1px solid #a9bfdc;border-radius:12px;text-align:center}
+.stats div{flex:1 1 150px;padding:10px}
+.stats small{display:block}.stats b{font-size:21px}
+.ride h3{margin:16px 3% 8px;font-size:23px}
+.ride table{width:94%;margin:0 3%;border-collapse:collapse;background:#fff;font-size:16px;text-align:center}
+.ride th{background:#16325c;color:#fff}
+.ride th,.ride td{border:1px solid #d5d9e2;padding:9px 6px}
+@media (max-width:900px), (max-width:1100px) and (orientation:portrait){
+#journey .art{position:static;display:block;width:100%!important;-webkit-mask-image:none;mask-image:none}
+.trip h2{font-size:44px}.trip h2 span{font-size:24px}
+.trip .sub{font-size:14px}.trip .season{font-size:13px}
+.trip ol li{flex-wrap:wrap;gap:10px}
+.trip h3{font-size:17px}.trip ol p,.trip ul{font-size:15px}
+.scroll .trip ol img{width:100%}
+.ride h2{font-size:30px}
+.ride table,.ride tbody,.ride tr,.ride td{display:block}
+.ride table{background:none;text-align:left}
+.ride tr:first-child{display:none}
+.ride tr{margin-bottom:12px;background:#fff;border:1px solid #a9bfdc;border-radius:10px;overflow:hidden}
+.ride td{display:grid;grid-template-columns:92px 1fr;gap:8px;border:0;border-bottom:1px solid #eee;font-size:15px}
+.ride td::before{content:attr(data-h);font-weight:700;color:#16325c;font-size:12px}
+.ride td br{display:none}
+.story{text-align:left}
+.storytext{position:relative;padding-bottom:8px}
+.storytext>:not(.mark){position:relative;z-index:1}
+.storytext .mark{display:block;position:absolute;left:8%;top:5%;width:84%;height:90%;object-fit:contain}
+main:has(#story.active) .mapmark{display:none}
+main:has(#guide.active) .mapmark{position:fixed;left:6vw;top:18vh;width:88vw;max-width:none;height:68vh;object-fit:contain}
+footer{position:relative;left:0;right:auto;bottom:auto;z-index:2}
+.guide-list article{background:rgba(255,253,248,.86)}
+}
+
+@media (max-width:900px), (max-width:1100px) and (orientation:portrait){
+.ride td br{display:inline}
+.storytext>h2,.storytext>.story{left:0;top:0}
+}

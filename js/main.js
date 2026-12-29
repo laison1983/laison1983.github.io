@@ -1,5 +1,5 @@
 const stage = document.getElementById('stage');
-const phone = matchMedia('(max-width: 820px)');
+const phone = matchMedia('(max-width:900px), (max-width:1100px) and (orientation:portrait)');
 const fit = () => {
   // 手機版：介紹卡移出地圖畫布，改為底部彈出
   const home = document.querySelector(phone.matches ? '#works' : '#works .canvas');
@@ -56,16 +56,13 @@ addEventListener('hashchange', () => {
 });
 show();
 
-// 地圖：滑鼠移到地區即顯示介紹卡
-const later = () => { clearTimeout(timer); timer = setTimeout(() => light(null), 600); };
+// 地圖：點擊地區才顯示介紹卡；點空白處、按 × 或 Esc 關閉
 document.querySelectorAll('#works path').forEach(p => {
-  ['mouseenter', 'focus', 'click'].forEach(ev => p.addEventListener(ev, () => light(p.dataset.r)));
-  p.addEventListener('mouseleave', later);
+  p.addEventListener('click', () => light(p.dataset.r));
+  p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); light(p.dataset.r); } });
 });
-document.querySelectorAll('.panel').forEach(p => {
-  p.addEventListener('mouseenter', () => clearTimeout(timer));
-  p.addEventListener('mouseleave', later);
-});
+document.getElementById('works').addEventListener('click', e => { if (!e.target.closest('path, .panel, .chips')) light(null); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') light(null); });
 
 // 手機版：地區按鈕與關閉鈕
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => light(b.dataset.go)));
@@ -90,3 +87,31 @@ function playIntro() {
 opening.querySelector('button').addEventListener('click', finishIntro);
 addEventListener('hashchange', () => { if (location.hash === '#intro') playIntro(); });
 playIntro();
+
+// 手機、平板：下拉選單，並把標語移到頁尾
+const side = document.querySelector('aside');
+const menu = side.querySelector('.menu');
+const openMenu = on => { side.classList.toggle('open', on); menu.setAttribute('aria-expanded', on); };
+menu.addEventListener('click', () => openMenu(!side.classList.contains('open')));
+document.addEventListener('click', e => { if (!menu.contains(e.target)) openMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
+addEventListener('hashchange', () => openMenu(false));
+const compact = matchMedia('(max-width:900px), (max-width:1100px) and (orientation:portrait)');
+const sig = document.querySelector('.sig');
+const placeBrand = () => document.querySelector(compact.matches ? '.brandline' : 'aside').append(sig);
+compact.addEventListener('change', placeBrand);
+placeBrand();
+
+// 避免段落最後一行只剩一兩個字：把結尾幾個字綁在一起
+document.querySelectorAll('.zh, .jp, .story p, .text p, .plan p, .guide-list li, .guide-list header p, .bye').forEach(el => {
+  const node = el.lastChild;
+  if (!node || node.nodeType !== 3 || node.length < 6) return;
+  const tail = document.createElement('span');
+  tail.className = 'nw';
+  tail.textContent = node.splitText(node.length - 4).textContent;
+  el.lastChild.remove();
+  el.append(tail);
+});
+
+addEventListener('keydown', e => { if (e.key === 'Tab') document.body.classList.add('kbd'); });
+addEventListener('pointerdown', () => document.body.classList.remove('kbd'));
