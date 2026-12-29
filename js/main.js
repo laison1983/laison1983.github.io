@@ -56,6 +56,16 @@ addEventListener('hashchange', () => {
 });
 show();
 
+// 電腦版：滑鼠滑過地區即顯示介紹卡
+const touchLayout = matchMedia('(max-width:900px), (max-width:1100px) and (orientation:portrait)');
+document.querySelectorAll('#works path').forEach(p => {
+  p.addEventListener('mouseenter', () => { if (!touchLayout.matches) light(p.dataset.r); });
+  p.addEventListener('mouseleave', () => { if (!touchLayout.matches) later(); });
+});
+document.querySelectorAll('.panel').forEach(p => {
+  p.addEventListener('mouseenter', () => clearTimeout(timer));
+  p.addEventListener('mouseleave', () => { if (!touchLayout.matches) later(); });
+});
 // 地圖：點擊地區才顯示介紹卡；點空白處、按 × 或 Esc 關閉
 document.querySelectorAll('#works path').forEach(p => {
   p.addEventListener('click', () => light(p.dataset.r));
